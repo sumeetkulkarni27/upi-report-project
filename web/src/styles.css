@@ -1,0 +1,47 @@
+/* Passbook look: green cover, ruled pages, marigold only for things that need attention. */
+:root {
+  color-scheme: light dark;
+  --cover: light-dark(#0b4f3f, #0d3a30);
+  --on-cover: #ffffff;
+  --cover-muted: #bfd8d0;
+  --cover-line: #ffffff66;
+  --cover-hover: #ffffff1f;
+  --marigold: #f2a81d;
+  --page: light-dark(#e8efec, #101d19);
+  --card: light-dark(#ffffff, #182b25);
+  --ink: light-dark(#15302a, #e4eeea);
+  --muted: light-dark(#4f6860, #9fb8af);
+  --line: light-dark(#d5e1dc, #2c453d);
+  --axis: light-dark(#8ea69d, #58776c);
+  --field: light-dark(#7b948b, #6b8a7f);
+  --accent: light-dark(#0b6b53, #5fd0ad);
+  --on-accent: light-dark(#ffffff, #0d2a22);
+  --warn-ink: light-dark(#8a5700, #f2b949);
+  --danger: light-dark(#b3302f, #ff9a94);
+  /* Chart colours, checked for contrast on both card colours. */
+  --series: light-dark(#0b7a5e, #3dbb95);
+  --series-soft: light-dark(#7cbfa9, #1f7a61);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 1rem/1.5 Mukta, system-ui, sans-serif; background: var(--page); color: var(--ink); }
+app-cover + main { max-width: 72rem; margin: auto; padding: 0 1.25rem 7rem; }
+h1, h2, strong, b { font-weight: 600; } h2 { font-size: 1.3rem; line-height: 1.3; margin: 0 0 .6rem; } p { margin: .4rem 0; }
+.quiet { color: var(--muted); max-width: 75ch; }
+input, select, button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--field); border-radius: 4px; padding: .35rem .75rem; min-height: 2.75rem; max-width: 100%; }
+input[type=checkbox] { min-height: 0; accent-color: var(--accent); }
+::placeholder { color: var(--muted); opacity: 1; }
+button { cursor: pointer; } button:disabled { opacity: .5; cursor: default; }
+.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.link { background: none; border-color: transparent; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; padding: .35rem .2rem; }
+.danger { border-color: var(--danger); color: var(--danger); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.loading { padding: 20vh 1.25rem; text-align: center; color: var(--muted); }
+.empty { background: var(--card); max-width: 40rem; margin: 2rem auto; padding: 1.5rem; }
+dialog { width: min(36rem, calc(100vw - 2rem)); border: 0; border-top: 6px solid var(--cover); padding: 1.25rem 1.5rem 1.5rem; background: var(--card); color: var(--ink); } dialog::backdrop { background: #0009; }
+.dialog-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; } .dialog-head h2 { margin: 0; }
+.toast { position: fixed; inset: auto 1rem 1rem; display: grid; justify-content: center; pointer-events: none; z-index: 2; }
+.toast p { pointer-events: auto; margin: 0; background: var(--ink); color: var(--card); padding: .5rem .5rem .5rem 1rem; border-radius: 4px; max-width: 40rem; } .toast .link { color: inherit; }
+.working { position: fixed; inset: 0 0 auto; height: 3px; background: var(--marigold); z-index: 3; transform-origin: left; animation: working 1.2s ease-out infinite; }
+@keyframes working { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .working { animation: none; } }

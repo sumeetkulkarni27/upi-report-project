@@ -1,0 +1,33 @@
+{
+  "name": "upi-web",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build",
+    "build:api": "ng build && node copy-to-api.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/forms": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@fontsource/mukta": "^6.0.0",
+    "pdfjs-dist": "^6.5.438",
+    "rxjs": "^7.8.1",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.4",
+    "@types/node": "^22.0.0",
+    "typescript": "~6.0.0",
+    "vitest": "^5.0.0"
+  }
+}

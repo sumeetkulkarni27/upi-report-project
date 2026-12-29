@@ -1,0 +1,26 @@
+@if (store.busy()) { <div class="working" aria-hidden="true"></div> }
+@switch (store.state()) {
+  @case ('loading') { <p class="loading" role="status">Opening your report…</p> }
+  @case ('signedOut') { <app-sign-in /> }
+  @case ('signedIn') {
+    <app-cover (add)="openUpload()" />
+    <main>
+      @if (store.months().length) {
+        <app-label-queue />
+        <app-charts />
+        <app-ask />
+        <app-ledger />
+      } @else {
+        <section class="empty"><h2>Add your first statement</h2>
+          <p>The PDF is read in this browser and never uploaded. The transactions in it are saved to your account.</p>
+          <app-upload /></section>
+      }
+      <app-account />
+    </main>
+    <dialog #dialog aria-labelledby="add-title" (close)="adding.set(false)">
+      <div class="dialog-head"><h2 id="add-title">Add statements</h2><button (click)="dialog.close()">Close</button></div>
+      @if (adding()) { <app-upload /> }
+    </dialog>
+  }
+}
+<div class="toast" role="alert">@if (store.message()) { <p>{{ store.message() }} <button class="link" (click)="store.message.set('')">Dismiss</button></p> }</div>
