@@ -1,0 +1,20 @@
+node_modules/
+dist/
+api/wwwroot/
+publish/
+app.zip
+migrate.sql
+.angular/
+bin/
+obj/
+TestResults/
+.vs/
+.vscode/
+*.user
+.env
+.env.*
+appsettings.Local.json
+appsettings.*.local.json
+# Real statements must never be committed. Only made-up fixtures are allowed.
+*.pdf
+!web/fixtures/*.pdf
